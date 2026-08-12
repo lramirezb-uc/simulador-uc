@@ -27,6 +27,7 @@ simulador-pagos-uc-cfu/
 │   └── constants.js
 │
 ├── data/
+│   ├── Costos.csv
 │   ├── programs.json
 │   ├── curricula.json
 │   ├── credit-costs.json
