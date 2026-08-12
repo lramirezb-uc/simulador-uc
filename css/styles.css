@@ -1,0 +1,1016 @@
+:root {
+    /* Paleta de colores */
+    --primary-color: #3d3d3d;
+    --primary-soft: #6b6b6b;
+    --accent-color: #d4c5a9;
+    --background-light: #faf8f5;
+    --background-dark: #2b2b2b;
+    --surface-light: #ffffff;
+    --surface-dark: #3a3a3a;
+    --text-color-light: #1a1a1a;
+    --text-color-dark: #e8e4dd;
+    --muted-color-dark: #a09b94;
+    --muted-color-light: #888888;
+    
+    --border-radius: 24px;
+    --border-radius-sm: 16px;
+    --border-radius-xs: 10px;
+    --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.04);
+    --shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.2);
+    --border-thick: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-color-light);
+    min-height: 100vh;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+}
+
+.simulator-container {
+    width: min(1200px, 96%);
+    margin: 0 auto;
+    padding: 20px 30px 60px;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.app-header {
+    background: var(--surface-light);
+    border-radius: var(--border-radius);
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--border-radius-sm);
+    background: var(--primary-color);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+}
+
+.brand-name {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--primary-color);
+}
+
+.brand-product {
+    font-size: 0.85rem;
+    color: var(--muted-color-light);
+    margin-top: 2px;
+}
+
+.header-context {
+    text-align: right;
+}
+
+.header-context-label {
+    color: var(--muted-color-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding-inline: 4em;
+}
+
+.header-status {
+    margin-top: 4px;
+    color: var(--text-color-light);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.7rem;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6d8c61;
+}
+
+/* =============================================
+   GRID PRINCIPAL
+   ============================================= */
+.simulator-grid {
+    display: grid;
+    grid-template-columns: minmax(340px, 420px) 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* =============================================
+   CARD (Formulario)
+   ============================================= */
+.card {
+    background: var(--surface-light);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    padding: 32px;
+    border: 1px solid rgba(0,0,0,0.03);
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--primary-color);
+    letter-spacing: -0.02em;
+}
+
+.simulator-form-section {
+    display: grid;
+    gap: 20px;
+}
+
+.section-heading {
+    display: grid;
+    gap: 4px;
+}
+
+.section-eyebrow {
+    color: var(--muted-color-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-color-light);
+}
+
+.section-description {
+    color: var(--muted-color-light);
+    font-size: 0.9rem;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-color-light);
+}
+
+/* ============================================================
+   CORRECCIÓN PARA MOSTRAR LOS ICONOS SVG
+   ============================================================ */
+.field-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--primary-color);
+    opacity: 0.7;
+}
+
+.field-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    fill: none;
+}
+/* ============================================================ */
+
+.form-control {
+    width: 100%;
+    border: 1px solid #eaeaea;
+    border-radius: var(--border-radius-xs);
+    padding: 12px 16px;
+    font-size: 0.75rem;
+    background: #f9f9f9;
+    color: var(--text-color-light);
+    transition: all 0.2s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(61, 61, 61, 0.05);
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper::after {
+    content: "▾";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted-color-light);
+    pointer-events: none;
+}
+
+.select-wrapper select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.input-with-prefix {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 12px;
+    align-items: center;
+    background: #f9f9f9;
+    border: 1px solid #eaeaea;
+    border-radius: var(--border-radius-xs);
+    padding: 0 16px;
+}
+
+.input-with-prefix .form-control {
+    border: none;
+    padding: 12px 0;
+    background: transparent;
+}
+
+.input-with-prefix .form-control:focus {
+    box-shadow: none;
+}
+
+.input-prefix,
+.input-suffix {
+    color: var(--muted-color-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-help {
+    color: var(--muted-color-light);
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.plan-info {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: var(--border-radius-sm);
+    background: #f4f1eb;
+    border: 1px solid rgba(0,0,0,0.04);
+}
+
+.plan-info-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--border-radius-xs);
+    background: var(--primary-color);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.8rem;
+}
+
+.plan-info strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-color-light);
+}
+
+.plan-info p {
+    color: var(--muted-color-light);
+    font-size: 0.8rem;
+}
+
+.calculate-button {
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: var(--border-radius-xs);
+    background: var(--primary-color);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease;
+}
+
+.calculate-button:hover {
+    background: #2a2a2a;
+    transform: translateY(-2px);
+}
+
+/* =============================================
+   RESULTADOS - Fondo OSCURO
+   ============================================= */
+.results-container {
+    display: grid;
+    gap: 20px;
+    background-color: var(--background-dark); 
+    padding: 24px;
+    border-radius: var(--border-radius);
+    border: var(--border-thick);
+    box-shadow: var(--shadow-strong);
+}
+
+.results-empty,
+.results-section {
+    display: grid;
+    gap: 16px;
+}
+
+.results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.results-header .section-eyebrow {
+    color: var(--muted-color-dark);
+}
+.results-header .section-title {
+    color: var(--text-color-dark);
+}
+
+.results-count {
+    color: var(--muted-color-dark);
+    text-align: right;
+}
+
+.results-count strong {
+    display: block;
+    font-size: 1.6rem;
+    color: var(--text-color-dark);
+    font-weight: 800;
+}
+.results-count span {
+    font-size: 0.75rem;
+}
+
+.results-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.overview-card {
+    background: var(--surface-dark);
+    border-radius: var(--border-radius-sm);
+    padding: 14px 16px;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.overview-card-primary {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.overview-card-label {
+    color: var(--muted-color-dark);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.overview-card-value {
+    color: var(--text-color-dark);
+    font-size: 1rem;
+    font-weight: 800;
+}
+.overview-card-primary .overview-card-value {
+    color: #fff;
+}
+
+/* =============================================
+   PERIODOS - CARRUSEL HORIZONTAL
+   ============================================= */
+.periods-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 4px 10px 4px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+.periods-list::-webkit-scrollbar {
+    height: 6px;
+}
+.periods-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+.periods-list::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+}
+
+.period-card {
+    flex: 0 0 380px;
+    background: var(--surface-dark);
+    border-radius: var(--border-radius-sm);
+    padding: 16px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    scroll-snap-align: start;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+.period-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Tarjeta de periodo de verano: fondo claro y texto oscuro */
+.period-card-summer {
+    background: var(--surface-light);
+    color: var(--text-color-light);
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.period-card-summer .period-card-header { border-bottom-color: rgba(0,0,0,0.06); }
+.period-card-summer .period-number {
+    background: var(--primary-color);
+    color: #fff;
+}
+.period-card-summer .period-type { color: var(--muted-color-light); }
+.period-card-summer .period-title { color: var(--primary-color); }
+.period-card-summer .period-credits {
+    background: #f4f1eb;
+    color: var(--text-color-light);
+    border: 1px solid rgba(0,0,0,0.04);
+}
+.period-card-summer .period-summary-compact > div,
+.period-card-summer .period-cost-four-plus-one > div {
+    background: rgba(0,0,0,0.02);
+    border-color: rgba(0,0,0,0.03);
+}
+.period-card-summer .period-summary-compact span,
+.period-card-summer .period-cost-compact span { color: var(--muted-color-light); }
+.period-card-summer .period-summary-compact strong,
+.period-card-summer .period-cost-compact > strong { color: var(--text-color-light); }
+
+.period-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.period-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.period-number {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-color-dark);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+.period-type {
+    color: var(--muted-color-dark);
+    font-size: 0.55rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.period-title {
+    margin-top: 0px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+}
+
+.period-credits {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-color-dark);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.period-card-body {
+    display: grid;
+    gap: 8px;
+}
+
+.period-summary-compact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.period-summary-compact > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.period-summary-compact span {
+    color: var(--muted-color-dark);
+    font-size: 0.6rem;
+    font-weight: 500;
+}
+
+.period-summary-compact strong {
+    color: var(--text-color-dark);
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.period-cost-compact {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 2px 0;
+}
+
+.period-cost-label,
+.period-cost-compact span {
+    color: var(--muted-color-dark);
+    font-size: 0.6rem;
+}
+
+.period-cost-compact > strong {
+    color: var(--text-color-dark);
+    font-size: 0.85rem;
+    font-weight: 800;
+}
+
+.period-cost-four-plus-one {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.period-cost-four-plus-one > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.period-cost-four-plus-one strong {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+}
+
+.period-total-compact {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+.period-total-compact strong {
+    color: #fff !important;
+}
+
+/* =============================================
+   CUOTAS - DISEÑO FINAL (Cuota 1 detallada, 2-5 estilo compacto)
+   ============================================= */
+.installments-compact {
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.installments-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.installments-title {
+    color: var(--muted-color-dark);
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+}
+
+.installments-subtitle {
+    color: var(--muted-color-dark);
+    font-size: 0.55rem;
+    font-weight: 400;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Grid de cuotas */
+.installments-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =============================================
+   1. CUOTA 1 (Se mantiene igual, con todos los detalles)
+   ============================================= */
+.installment-compact.installment-first {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 4px solid var(--accent-color);
+    border-radius: var(--border-radius-xs);
+    padding: 14px 16px;
+    display: block;
+}
+.installment-compact.installment-first:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.installment-first .installment-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.installment-first .installment-compact-number {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.10);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.installment-first .installment-heading strong {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+}
+.installment-first .installment-heading span {
+    font-size: 0.6rem;
+    color: var(--muted-color-dark);
+}
+
+.installment-first .installment-description {
+    font-size: 0.75rem;
+    color: var(--text-color-dark);
+    opacity: 0.8;
+    margin: 6px 0;
+}
+
+.installment-first .installment-credit-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin: 6px 0;
+}
+.installment-first .installment-credit-detail span {
+    font-size: 0.7rem;
+    color: var(--muted-color-dark);
+}
+.installment-first .installment-credit-detail strong {
+    font-size: 0.75rem;
+    color: var(--text-color-dark);
+}
+
+.installment-first .installment-fees {
+    display: block;
+    margin: 6px 0;
+}
+.installment-first .installment-detail-label {
+    font-size: 0.7rem;
+    color: var(--muted-color-dark);
+    display: block;
+    margin-bottom: 4px;
+}
+.installment-first .installment-fees-list {
+    display: grid;
+    gap: 3px;
+}
+.installment-first .installment-fee {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 6px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 4px;
+}
+.installment-first .installment-fee span {
+    font-size: 0.7rem;
+    color: var(--muted-color-dark);
+}
+.installment-first .installment-fee strong {
+    font-size: 0.7rem;
+    color: var(--text-color-dark);
+}
+
+.installment-first .installment-money {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    margin: 6px 0;
+}
+.installment-first .installment-money > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.installment-first .installment-money span {
+    font-size: 0.65rem;
+    color: var(--muted-color-dark);
+}
+.installment-first .installment-money strong {
+    font-size: 0.75rem;
+    color: var(--text-color-dark);
+    font-weight: 600;
+}
+
+.installment-first .installment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 6px;
+    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.installment-first .installment-total span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-color-dark);
+}
+.installment-first .installment-total strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* =============================================
+   2. CUOTAS 2 A 5 (MISMO ESTILO, PERO COMPACTO)
+   ============================================= */
+.installment-compact:not(.installment-first) {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-left: 4px solid var(--accent-color);
+    border-radius: var(--border-radius-xs);
+    padding: 10px 12px;
+    display: block;
+    transition: all 0.2s ease;
+}
+.installment-compact:not(.installment-first):hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.10);
+}
+
+.installment-compact:not(.installment-first) .installment-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.installment-compact:not(.installment-first) .installment-compact-number {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-color-dark);
+    display: grid;
+    place-items: center;
+    font-size: 0.6rem;
+    font-weight: 800;
+}
+
+.installment-compact:not(.installment-first) .installment-heading strong {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+}
+.installment-compact:not(.installment-first) .installment-heading span {
+    font-size: 0.55rem;
+    color: var(--muted-color-dark);
+}
+
+.installment-compact:not(.installment-first) .installment-description {
+    font-size: 0.65rem;
+    color: var(--text-color-dark);
+    opacity: 0.7;
+    margin: 4px 0;
+}
+
+.installment-compact:not(.installment-first) .installment-credit-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    margin: 4px 0;
+}
+.installment-compact:not(.installment-first) .installment-credit-detail span {
+    font-size: 0.6rem;
+    color: var(--muted-color-dark);
+}
+.installment-compact:not(.installment-first) .installment-credit-detail strong {
+    font-size: 0.7rem;
+    color: var(--text-color-dark);
+}
+
+/* Ocultamos los bloques que no tienen las cuotas 2-5 */
+.installment-compact:not(.installment-first) .installment-fees,
+.installment-compact:not(.installment-first) .installment-money {
+    display: none;
+}
+
+.installment-compact:not(.installment-first) .installment-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 4px;
+    margin-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.installment-compact:not(.installment-first) .installment-total span {
+    font-size: 0.6rem;
+    font-weight: 600;
+    color: var(--muted-color-dark);
+}
+.installment-compact:not(.installment-first) .installment-total strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+/* =============================================
+   TEXTO DE AYUDA
+   ============================================= */
+.installments-help {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 6px;
+    color: var(--muted-color-dark);
+    font-size: 0.6rem;
+    line-height: 1.4;
+}
+.installments-help strong {
+    color: var(--text-color-dark);
+}
+
+/* Estado Vacío */
+.results-empty {
+    min-height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-state {
+    padding: 32px;
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.empty-state h2 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-color-dark);
+}
+
+.empty-state p {
+    max-width: 420px;
+    font-size: 0.85rem;
+    color: var(--muted-color-dark);
+}
+
+.simulator-footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--muted-color-light);
+    font-size: 0.8rem;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 1100px) {
+    .results-overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 960px) {
+    .simulator-grid { grid-template-columns: 1fr; }
+    .results-container { padding: 20px; }
+}
+
+@media (max-width: 850px) {
+    .results-overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .period-summary-compact { grid-template-columns: 1fr; }
+    .period-cost-four-plus-one { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+    .simulator-container { width: 96%; padding-top: 20px; }
+    .app-header { padding: 16px 20px; }
+    .header-container { flex-direction: column; align-items: flex-start; }
+    .card, .results-container { padding: 20px; }
+}
+
+@media (max-width: 620px) {
+    .results-overview-grid { grid-template-columns: 1fr 1fr; }
+    .period-card { flex: 0 0 320px; padding: 12px; }
+    .period-title { font-size: 0.8rem; }
+    .installment-compact:not(.installment-first) {
+        padding: 8px 10px;
+    }
+}

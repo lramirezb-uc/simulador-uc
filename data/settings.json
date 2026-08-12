@@ -1,0 +1,75 @@
+{
+  "documentation": {
+    "description": "Configuración general y reglas de negocio del simulador de pagos UC + CFU.",
+    "editableBy": "Administración / Comercial",
+    "important": [
+      "Los valores de este archivo aplican de manera general al simulador.",
+      "El tipo de cambio debe ser único para todos los asesores.",
+      "El número estándar de cuotas es 5.",
+      "La primera cuota incluye el costo equivalente a 4 créditos del periodo más los conceptos adicionales configurados.",
+      "Las cuotas 2 a 5 distribuyen el saldo restante del costo de créditos del periodo.",
+      "Los créditos UC se cobran en soles.",
+      "Los créditos CFU se cobran en dólares y luego se convierten a soles utilizando el tipo de cambio configurado.",
+      "El precio por crédito UC depende de la modalidad y escala seleccionadas.",
+      "El precio por crédito CFU se configura independientemente del precio UC."
+    ]
+  },
+
+  "simulator": {
+    "defaultInstallments": 5,
+    "currency": "PEN",
+    "internationalCurrency": "USD"
+  },
+
+  "exchangeRate": {
+    "value": 3.45,
+    "currencyFrom": "USD",
+    "currencyTo": "PEN",
+    "description": "Tipo de cambio único utilizado para convertir los costos CFU de dólares a soles.",
+    "editable": true
+  },
+
+  "installmentRules": {
+    "totalInstallments": 5,
+
+    "firstInstallment": {
+      "creditAmount": 4,
+      "description": "La primera cuota considera obligatoriamente el costo equivalente a 4 créditos del periodo más los conceptos adicionales.",
+      "includesAdditionalFees": true
+    },
+
+    "remainingInstallments": {
+      "count": 4,
+      "description": "Las cuotas 2 a 5 distribuyen el saldo restante del costo de créditos del periodo."
+    }
+  },
+
+  "additionalFees": {
+    "description": "Conceptos adicionales cobrados en la primera cuota de cada periodo.",
+    "applyToFirstInstallment": true,
+
+    "items": [
+      {
+        "id": "enrollment",
+        "name": "Matrícula",
+        "amount": 250,
+        "currency": "PEN",
+        "enabled": true
+      },
+      {
+        "id": "medical-exam",
+        "name": "Examen médico",
+        "amount": 40,
+        "currency": "PEN",
+        "enabled": true
+      },
+      {
+        "id": "accident-insurance",
+        "name": "Seguro contra accidentes",
+        "amount": 26,
+        "currency": "PEN",
+        "enabled": true
+      }
+    ]
+  }
+}

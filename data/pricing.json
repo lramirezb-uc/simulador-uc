@@ -1,0 +1,11 @@
+{
+  "documentation": {
+    "description": "Precio por crédito CFU (USD) para el plan 4+1. El precio UC ya NO vive aquí — sale de costos.csv."
+  },
+  "providers": {
+    "CFU": {
+      "currency": "USD",
+      "pricePerCredit": 190
+    }
+  }
+}

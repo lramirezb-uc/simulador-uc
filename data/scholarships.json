@@ -1,0 +1,19 @@
+{
+    "documentation": {
+        "description": "Beneficios, becas y descuentos aplicables al cálculo de pagos.",
+        "editableBy": "Administración / Comercial",
+        "important": [
+            "No se deben colocar porcentajes sin validación comercial.",
+            "Un beneficio puede aplicar solamente a UC, solamente a CFU o a ambos.",
+            "Los beneficios deben tener una fecha de vigencia cuando corresponda."
+        ]
+    },
+
+    "scholarships": [
+        {
+        "id": "none",
+        "name": "Sin beneficio",
+        "discountPercentage": 0
+        }
+    ]
+}

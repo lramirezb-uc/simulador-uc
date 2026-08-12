@@ -1,0 +1,27 @@
+{
+  "documentation": {
+    "description": "Catálogo de carreras disponibles en el simulador.",
+    "rules": [
+      "Cada programa tiene un identificador único.",
+      "Cada programa puede tener uno o varios planes.",
+      "El planId debe coincidir exactamente con el planId definido en curricula.json."
+    ]
+  },
+
+  "programs": [
+    {
+      "id": "industrial-engineering",
+      "name": "Ingeniería Industrial",
+      "plans": [
+        {
+          "id": "regular",
+          "name": "Plan Regular"
+        },
+        {
+          "id": "four-plus-one",
+          "name": "Programa 4+1 UC + CFU"
+        }
+      ]
+    }
+  ]
+}

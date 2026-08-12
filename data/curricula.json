@@ -1,0 +1,38 @@
+{
+  "documentation": {
+    "description": "Créditos UC/CFU por periodo, EXCLUSIVO para el plan 4+1. El plan Regular ya no vive aquí — sus créditos salen de otra fuente (pendiente de definir).",
+    "rules": [
+      "Este archivo solo contiene registros con planId 'four-plus-one'.",
+      "programId debe coincidir EXACTO (mayúsculas y tildes incluidas) con la columna Carrera de costos.csv.",
+      "Cada periodo contiene únicamente el total de créditos UC y CFU cobrables.",
+      "Los créditos UC se cobran en soles.",
+      "Los créditos CFU se cobran en dólares y se convierten a soles con el tipo de cambio configurado.",
+      "Los periodos de verano (type: summer) son independientes de los ciclos regulares (type: regular) — ambos tipos existen dentro del mismo plan 4+1.",
+      "Si una carrera 4+1 no tiene registro aquí, el simulador no puede calcular su costo."
+    ]
+  },
+
+  "curricula": [
+    {
+      "programId": "INGENIERÍA INDUSTRIAL",
+      "planId": "four-plus-one",
+      "name": "Ingeniería Industrial 4+1",
+      "periods": [
+        { "id": "cycle-01", "label": "Ciclo 1", "type": "cycle", "order": 1, "credits": { "uc": 23, "cfu": 0 } },
+        { "id": "cycle-02", "label": "Ciclo 2", "type": "cycle", "order": 2, "credits": { "uc": 25, "cfu": 0 } },
+        { "id": "cycle-03", "label": "Ciclo 3", "type": "cycle", "order": 3, "credits": { "uc": 23, "cfu": 0 } },
+        { "id": "cycle-04", "label": "Ciclo 4", "type": "cycle", "order": 4, "credits": { "uc": 22, "cfu": 0 } },
+        { "id": "summer-01", "label": "Verano 1", "type": "summer", "order": 4.5, "credits": { "uc": 7, "cfu": 0 } },
+        { "id": "cycle-05", "label": "Ciclo 5", "type": "cycle", "order": 5, "credits": { "uc": 23, "cfu": 0 } },
+        { "id": "cycle-06", "label": "Ciclo 6", "type": "cycle", "order": 6, "credits": { "uc": 17, "cfu": 0 } },
+        { "id": "summer-02", "label": "Verano 2", "type": "summer", "order": 6.5, "credits": { "uc": 10, "cfu": 0 } },
+        { "id": "cycle-07", "label": "Ciclo 7", "type": "cycle", "order": 7, "credits": { "uc": 19, "cfu": 0 } },
+        { "id": "cycle-08", "label": "Ciclo 8", "type": "cycle", "order": 8, "credits": { "uc": 18, "cfu": 3 } },
+        { "id": "summer-03", "label": "Verano 3", "type": "summer", "order": 8.5, "credits": { "uc": 6, "cfu": 0 } },
+        { "id": "cycle-09", "label": "Ciclo 9", "type": "cycle", "order": 9, "credits": { "uc": 16, "cfu": 6 } },
+        { "id": "cycle-10", "label": "Ciclo 10", "type": "cycle", "order": 10, "credits": { "uc": 3, "cfu": 12 } },
+        { "id": "cycle-11", "label": "Ciclo 11", "type": "cycle", "order": 11, "credits": { "uc": 0, "cfu": 3 } }
+      ]
+    }
+  ]
+}
